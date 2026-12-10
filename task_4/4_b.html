@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the sketch club</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Join the sketch club</h1>
+  <form>
+  <fieldset><legend>Account details</legend>
+  <p><label for="name">Full name</label><br><input id="name" name="name" type="text" required aria-required="true"></p>
+  <p><label for="email">Email</label><br><input id="email" name="email" type="email" required aria-required="true"></p>
+  <p><label for="password">Password (6 or more characters)</label><br><input id="password" name="password" type="password" required aria-required="true" minlength="6"></p>
+  <p><label for="confirm">Confirm password</label><br><input id="confirm" name="confirm" type="password" required aria-required="true" minlength="6"></p></fieldset>
+  <fieldset><legend>Member profile</legend>
+  <p><label for="dob">Date of birth</label><br><input id="dob" name="dob" type="date" required aria-required="true"></p>
+  <fieldset><legend>Gender</legend><label for="gender0"><input id="gender0" type="radio" name="gender" value="Female" required> Female</label> <label for="gender1"><input id="gender1" type="radio" name="gender" value="Male" required> Male</label> <label for="gender2"><input id="gender2" type="radio" name="gender" value="Nonbinary" required> Nonbinary</label> <label for="gender3"><input id="gender3" type="radio" name="gender" value="Prefer not to say" required> Prefer not to say</label></fieldset>
+  <fieldset><legend>Skills (optional)</legend><label for="skills0"><input id="skills0" type="checkbox" name="skills" value="Drawing"> Drawing</label> <label for="skills1"><input id="skills1" type="checkbox" name="skills" value="Photography"> Photography</label> <label for="skills2"><input id="skills2" type="checkbox" name="skills" value="Writing"> Writing</label></fieldset>
+  <p><label for="country">Country</label><br><select id="country" name="country" required aria-required="true"><option value="">Choose a country</option><option>India</option><option>Japan</option><option>Australia</option><option>Other</option></select></p>
+  <p><label for="photo">Profile photo (optional)</label><br><input type="file" id="photo" name="photo" accept="image/*"></p>
+  </fieldset><button type="submit">Register</button> <button type="reset">Reset</button>
+  <p role="status" id="status"></p></form>
+  <script>
+  const form = document.querySelector("form");
+  const statusMessage = document.getElementById("status");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    statusMessage.textContent = "Registration complete for this demo.";
+  });
+  form.addEventListener("reset", () => { statusMessage.textContent = ""; });
+  </script>
+  <script>
+  const password = document.getElementById("password");
+  const confirmPassword = document.getElementById("confirm");
+  function checkMatch() {
+    confirmPassword.setCustomValidity(confirmPassword.value === password.value ? "" : "Enter the same password in both fields.");
+  }
+  password.addEventListener("input", checkMatch);
+  confirmPassword.addEventListener("input", checkMatch);
+  form.addEventListener("reset", () => confirmPassword.setCustomValidity(""));
+  </script>
+</body>
+</html>

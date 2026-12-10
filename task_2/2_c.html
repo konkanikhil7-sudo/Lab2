@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field trip registration</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h1>Field trip registration</h1>
+  <form><table>
+    <tr><th><label for="name">Name</label></th><td><input id="name" name="name" type="text" required></td></tr>
+    <tr><th><label for="pass">Password</label></th><td><input id="pass" name="pass" type="password" required></td></tr>
+    <tr><th><label for="trips">Previous trips</label></th><td><input id="trips" name="trips" type="number" min="0"></td></tr>
+    <tr><th><label for="dob">Date of birth</label></th><td><input id="dob" name="dob" type="date" ></td></tr>
+    <tr><th>Session</th><td><label for="session0"><input id="session0" type="radio" name="session" value="Morning" required> Morning</label> <label for="session1"><input id="session1" type="radio" name="session" value="Evening" required> Evening</label></td></tr>
+    <tr><th>Interests</th><td><label for="interest0"><input id="interest0" type="checkbox" name="interest" value="Sketching"> Sketching</label> <label for="interest1"><input id="interest1" type="checkbox" name="interest" value="Hiking"> Hiking</label></td></tr>
+    <tr><th><label for="route">Route</label></th><td><select id="route" name="route" size="2" required><option>Forest</option><option>Coast</option></select></td></tr>
+    <tr><th><label for="notes">Notes</label></th><td><textarea id="notes" name="notes"></textarea></td></tr></table>
+  <button type="submit">Register</button> <button type="reset">Reset</button>
+  <p role="status" id="status"></p></form>
+  <script>
+  const form = document.querySelector("form");
+  const statusMessage = document.getElementById("status");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    statusMessage.textContent = "Registration complete for this demo.";
+  });
+  form.addEventListener("reset", () => { statusMessage.textContent = ""; });
+  </script>
+</body>
+</html>
